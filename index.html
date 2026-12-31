@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="so" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Roowdo | Sheeko Jacayl</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --black: #10090d;
+    --dark: #1b0b13;
+    --wine: #681b35;
+    --red: #942c4c;
+    --gold: #d5ae62;
+    --light: #f5e9dc;
+    --muted: #b9a5a9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--light);
+    font-family: 'Cairo', sans-serif;
+    overflow-x: hidden;
+}
+
+button, input {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+::selection {
+    background: var(--gold);
+    color: var(--black);
+}
+
+/* GENERAL */
+
+.section {
+    padding: 100px 8%;
+    position: relative;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title span {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.section-title h2 {
+    font-family: 'Amiri', serif;
+    font-size: clamp(35px, 5vw, 52px);
+    margin-top: 10px;
+}
+
+.section-title p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.gold {
+    color: var(--gold);
+}
+
+.btn {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    background: var(--gold);
+    color: var(--black);
+    padding: 13px 30px;
+    border-radius: 3px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: transparent;
+    color: var(--gold);
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--gold);
+}
+
+/* OPENING */
+
+#opening {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background:
+      radial-gradient(circle at center, #451629 0%, #1b0b13 40%, #10090d 85%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    transition: 1s;
+}
+
+.opening-content {
+    max-width: 600px;
+    animation: appear 1.5s ease;
+}
+
+.opening-content .small {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.opening-content h1 {
+    font-family: 'Amiri', serif;
+    font-size: clamp(65px, 12vw, 105px);
+    color: var(--gold);
+    margin: 15px 0;
+}
+
+.opening-content p {
+    color: var(--muted);
+    margin-bottom: 35px;
+    line-height: 2.3;
+}
+
+.heart {
+    color: var(--red);
+    font-size: 35px;
+    animation: heartbeat 1.5s infinite;
+    margin-bottom: 15px;
+}
+
+#opening.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.2); }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* NAVIGATION */
+
+nav {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+}
+
+.logo {
+    color: var(--gold);
+    font-family: 'Amiri', serif;
+    font-size: 28px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--light);
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 20px 70px;
+    background:
+      radial-gradient(ellipse at center, #471426 0%, #1c0c14 45%, #10090d 85%);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before,
+.hero::after {
+    content: "✦";
+    position: absolute;
+    color: var(--gold);
+    opacity: .3;
+    font-size: 100px;
+}
+
+.hero::before {
+    top: 20%;
+    right: 10%;
+}
+
+.hero::after {
+    bottom: 15%;
+    left: 12%;
+}
+
+.hero-content {
+    max-width: 800px;
+    z-index: 1;
+}
+
+.hero-content .eyebrow {
+    color: var(--gold);
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.hero-content h1 {
+    font-family: 'Amiri', serif;
+    font-size: clamp(55px, 10vw, 100px);
+    line-height: 1.5;
+    margin: 25px 0;
+}
+
+.hero-content h1 span {
+    color: var(--gold);
+}
+
+.hero-content p {
+    color: var(--muted);
+    line-height: 2.5;
+    max-width: 600px;
+    margin: 0 auto 35px;
+}
+
+.scroll {
+    position: absolute;
+    bottom: 25px;
+    color: var(--gold);
+    font-size: 12px;
+    animation: float 2s infinite;
+}
+
+@keyframes float {
+    50% { transform: translateY(8px); }
+}
+
+/* LOVE LETTER */
+
+.letter-section {
+    background: #160b10;
+}
+
+.letter {
+    max-width: 850px;
+    margin: auto;
+    padding: 55px;
+    border: 1px solid rgba(213,174,98,.3);
+    background: linear-gradient(145deg, #241019, #130a0e);
+    text-align: center;
+    position: relative;
+}
+
+.letter::before {
+    content: "❝";
+    position: absolute;
+    top: -35px;
+    right: 35px;
+    font-family: serif;
+    font-size: 90px;
+    color: var(--gold);
+    opacity: .5;
+}
+
+.letter h3 {
+    font-family: 'Amiri', serif;
+    font-size: 37px;
+    color: var(--gold);
+    margin-bottom: 25px;
+}
+
+.letter p {
+    color: #d5c4c3;
+    line-height: 2.8;
+    font-size: 15px;
+    white-space: pre-line;
+}
+
+.signature {
+    margin-top: 30px;
+    color: var(--gold);
+    font-family: 'Amiri', serif;
+    font-size: 25px;
+}
+
+/* MEMORIES */
+
+.memories-section {
+    background: var(--black);
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1050px;
+    margin: auto;
+}
+
+.memory-card {
+    min-height: 270px;
+    background: linear-gradient(145deg, #4a1930, #1e1018);
+    border: 1px solid rgba(213,174,98,.25);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    text-align: center;
+    transition: .4s;
+}
+
+.memory-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--gold);
+}
+
+.memory-card img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    inset: 0;
+}
+
+.memory-card .placeholder {
+    padding: 20px;
+    color: var(--gold);
+    z-index: 1;
+}
+
+.memory-card .placeholder span {
+    display: block;
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.memory-card .caption {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(transparent, rgba(0,0,0,.9));
+    z-index: 2;
+    font-size: 13px;
+}
+
+.upload-area {
+    text-align: center;
+    margin-top: 35px;
+}
+
+.upload-area label {
+    display: inline-block;
+    color: var(--gold);
+    border: 1px dashed var(--gold);
+    padding: 12px 25px;
+    cursor: pointer;
+}
+
+.upload-area input {
+    display: none;
+}
+
+/* REASONS */
+
+.reasons-section {
+    background: linear-gradient(180deg, #1b0b13, #10090d);
+}
+
+.reasons {
+    max-width: 850px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.reason {
+    padding: 28px;
+    background: rgba(255,255,255,.025);
+    border: 1px solid rgba(213,174,98,.2);
+    transition: .3s;
+}
+
+.reason:hover {
+    border-color: var(--gold);
+    background: rgba(104,27,53,.15);
+}
+
+.reason .number {
+    color: var(--gold);
+    font-family: 'Amiri', serif;
+    font-size: 28px;
+}
+
+.reason h3 {
+    font-family: 'Amiri', serif;
+    font-size: 23px;
+    margin: 10px 0;
+}
+
+.reason p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* MUSIC */
+
+.music-section {
+    background: #160b10;
+    text-align: center;
+}
+
+.music-box {
+    max-width: 550px;
+    margin: auto;
+    padding: 45px 25px;
+    border: 1px solid rgba(213,174,98,.3);
+    background: linear-gradient(145deg, #321321, #140a10);
+}
+
+.music-icon {
+    font-size: 65px;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.music-box h3 {
+    font-family: 'Amiri', serif;
+    font-size: 29px;
+    margin-bottom: 10px;
+}
+
+.music-box p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+audio {
+    width: 100%;
+    margin: 15px 0;
+}
+
+.music-box input {
+    display: none;
+}
+
+/* FINAL SURPRISE */
+
+.final-section {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+      radial-gradient(circle, #4b1730, #10090d 70%);
+}
+
+.final-content {
+    max-width: 650px;
+    padding: 30px;
+}
+
+.final-content h2 {
+    font-family: 'Amiri', serif;
+    font-size: 48px;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.final-content p {
+    color: var(--muted);
+    line-height: 2.5;
+    margin-bottom: 30px;
+}
+
+#secretMessage {
+    display: none;
+    margin-top: 35px;
+    padding: 30px;
+    border: 1px solid var(--gold);
+    background: rgba(20,8,14,.8);
+    animation: appear 1s ease;
+}
+
+#secretMessage.show {
+    display: block;
+}
+
+#secretMessage h3 {
+    color: var(--gold);
+    font-family: 'Amiri', serif;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+#secretMessage p {
+    white-space: pre-line;
+}
+
+/* PROPOSAL BUTTONS */
+
+.proposal {
+    margin-top: 30px;
+}
+
+.proposal h2 {
+    color: var(--light);
+    font-family: 'Amiri', serif;
+    font-size: 27px;
+    line-height: 2;
+    margin-bottom: 25px;
+}
+
+.proposal h3 {
+    color: var(--gold);
+    font-size: 20px;
+    line-height: 2;
+    margin-bottom: 30px;
+}
+
+.proposal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.proposal-buttons button {
+    min-width: 130px;
+    font-size: 16px;
+}
+
+#answerMessage {
+    color: var(--gold);
+    margin-top: 25px;
+    font-family: 'Amiri', serif;
+    font-size: 24px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    border-top: 1px solid rgba(213,174,98,.15);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+footer span {
+    color: var(--gold);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 768px) {
+
+    nav {
+        padding: 18px 5%;
+    }
+
+    nav ul {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 10px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .section {
+        padding: 75px 6%;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .memory-card {
+        min-height: 210px;
+    }
+
+    .reasons {
+        grid-template-columns: 1fr;
+    }
+
+    .letter {
+        padding: 35px 20px;
+    }
+}
+
+@media(max-width: 430px) {
+
+    nav ul {
+        gap: 8px;
+    }
+
+    nav a {
+        font-size: 9px;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .memory-card {
+        min-height: 180px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BOGGA FURITAANKA -->
+
+<div id="opening">
+
+    <div class="opening-content">
+
+        <div class="heart">♥</div>
+
+        <div class="small">
+            HADYAD GAAR AH OO ADIGA LAGUU SAMEEYAY
+        </div>
+
+        <h2>Rowda/Ruzi/Udgooney/Rowda Kiin</h2>
+       
+
+        <p>
+            Waxaa jira waxyaabo aysan erayadu qeexi karin,
+            iyo dad mudan in adduun dhan loo sameeyo...
+            Adiguna waxaad ka mid tahay dadkaas.
+        </p>
+
+        <button class="btn" onclick="openSite()">
+            Fur sheekadeenna ♡
+        </button>
+
+    </div>
+
+</div>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <div class="logo">Roowdo ♡</div>
+
+    <ul>
+
+        <li><a href="#home">Bilowga</a></li>
+
+        <li><a href="#letter">Warqaddayda</a></li>
+
+        <li><a href="#memories">Xusuusteenna</a></li>
+
+        <li><a href="#reasons">Sababaha</a></li>
+
+    </ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            SANAD CUSUB • 2027
+        </div>
+
+        <h1>
+            Rowda<br>
+            <span>Sheeko aan dhammaad lahayn</span>
+        </h1>
+
+        <p>
+            Sanad baa dhammaaday, sanad kalena wuu bilaabmay,
+            balse waxaa jira hal shay oo aan rajaynayo
+            inuusan waligiis isbeddelin...
+            Inaad qayb ka ahaato nolosheyda.
+        </p>
+
+        <a href="#letter" class="btn">
+            Akhri farriintayda
+        </a>
+
+    </div>
+
+    <div class="scroll">
+        Hoos u sii soco oo soo ogow ↓
+    </div>
+
+</section>
+
+<!-- LOVE LETTER -->
+
+<section class="section letter-section" id="letter">
+
+    <div class="section-title">
+
+        <span>FARRIIN QALBIGAYGA KA TIMID</span>
+
+        <h2>Warqad aan adiga kuu qoray</h2>
+
+        <p>
+            Erayo qaar waxaa loo qoraa dadka mudan.
+        </p>
+
+    </div>
+
+    <div class="letter">
+
+        <h3>Roowda qaali...</h3>
+
+        <p>
+            Bilowga sanadkan cusub waxaan rabay inaan
+            kuu reebo wax aad mar kasta dib ugu noqon karto,
+            si aad u ogaato qiimaha aad qalbigayga ku leedahay.
+
+            Ma garanayo sida aan u cabbiro dhammaan
+            dareenka aan kuu qabo, balse waxaan ogahay
+            in joogitaankaagu noloshayda ku soo kordhiyay
+            farxad iyo qurux aanan filayn.
+
+            Waxaan jeclahay hadalkaaga,
+            waxaan jeclahay faahfaahintaada yaryar,
+            waxaanan jeclahay daqiiqadaha aad
+            dhoolla-caddaynta igu abuurto adigoon ogayn.
+
+            Ma doonayo in sanadkani noqdo oo keliya
+            tiro cusub oo jadwalka ku qoran.
+
+            Waxaan rajaynayaa inuu noo noqdo sanad
+            ay ku jiraan xusuuso qurux badan,
+            maalmo farxad leh iyo riyooyin aan wada gaarno.
+
+            Waad ku mahadsan tahay inaad tahay qofka aad tahay,
+            waadna ku mahadsan tahay daqiiqad kasta
+            oo aad noloshayda qurux ku soo kordhisay.
+
+            Sanad kasta waxaad ii ahaataa
+            sheeko aan jeclahay inaan sii akhriyo.
+
+            <h2>Maansadaani yarna iga gudoon.</h2>
+            Roowdooy, riyadaydii rumoowday,
+            Rajooyinkaygii rumoobay,
+            Rabbigay baan uga mahadnaqaa,
+            Inaan kula kulmay adduunkan.
+            
+            Haddii sannaduhu is rogrogmaan,
+            Haddii waayuhu is beddelaan,
+            Adigu waxaad tahay xusuus qaali ah,
+            Aan qalbigayga ka go'ayn weligaa.
+        </p>
+
+        <div class="signature">
+            Jacayl iyo kalgacal badan ♥
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MEMORIES -->
+
+<section class="section memories-section" id="memories">
+
+    <div class="section-title">
+
+        <span>ADDUUNKEENNA YAR</span>
+
+        <h2>Xusuuso aan dhammaan</h2>
+
+        <p>
+            Daqiiqado way dhammaadaan,
+            balse quruxdoodu way sii jirtaa.
+        </p>
+
+    </div>
+
+    <div class="gallery" id="gallery">
+
+        <div class="memory-card">
+
+            <div class="placeholder">
+                <span>♡</span>
+                <p>Daqiiqaddii ugu quruxda badnayd</p>
+            </div>
+
+            <div class="caption">
+                Xusuus aan la ilaawi karin
+            </div>
+
+        </div>
+
+        <div class="memory-card">
+
+            <div class="placeholder">
+                <span>✦</span>
+                <p>Dhoolla-caddayntaada</p>
+            </div>
+
+            <div class="caption">
+                Faahfaahin aan jeclahay
+            </div>
+
+        </div>
+
+        <div class="memory-card">
+
+            <div class="placeholder">
+                <span>♥</span>
+                <p>Sheekadeenna</p>
+            </div>
+
+            <div class="caption">
+                Daqiiqad gaar ah
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- <div class="upload-area">
+
+        <label for="photoUpload">
+            + Ku dar sawirrada xusuusteena
+        </label>
+
+        <input
+            type="file"
+            id="photoUpload"
+            accept="image/*"
+            multiple
+        >
+
+    </div> -->
+
+</section>
+
+<!-- REASONS -->
+
+<section class="section reasons-section" id="reasons">
+
+    <div class="section-title">
+
+        <span>MAXAA KAA DHIGAY ADIGA?</span>
+
+        <h2>Sababaha aan kuu jeclahay</h2>
+
+        <p>
+            Haddii aad i weydiiso sababta aan kuu doortay,
+            kuwani waa qaar ka mid ah jawaabahayga.
+        </p>
+
+    </div>
+
+    <div class="reasons">
+
+        <div class="reason">
+
+            <div class="number">01</div>
+
+            <h3>Sababtoo ah waa adiga</h3>
+
+            <p>
+                Uma baahnid inaad qof kale noqoto,
+                quruxdaada ugu weyn waa inaad naftaada tahay.
+            </p>
+
+        </div>
+
+        <div class="reason">
+
+            <div class="number">02</div>
+
+            <h3>Faahfaahintaada yaryar</h3>
+
+            <p>
+                Waxyaabo laga yaabo inaadan dareemin,
+                balse aniga macno weyn ayay ii leeyihiin.
+            </p>
+
+        </div>
+
+        <div class="reason">
+
+            <div class="number">03</div>
+
+            <h3>Hadalkaaga</h3>
+
+            <p>
+                Sababtoo ah wada sheekaysigaaga
+                wuxuu maalintayda ka dhigaa mid qurux badan.
+            </p>
+
+        </div>
+
+        <div class="reason">
+
+            <div class="number">04</div>
+
+            <h3>Joogitaankaaga</h3>
+
+            <p>
+                Joogitaankaagu waa wax aan aad u qiimeeyo,
+                mana doonayo inaan caadi u arko.
+            </p>
+
+        </div>
+
+        <div class="reason">
+
+            <div class="number">05</div>
+
+            <h3>Dhoolla-caddayntaada</h3>
+
+            <p>
+                Waa mid ka mid ah waxyaabaha
+                aan jeclahay inaan mar kasta arko.
+            </p>
+
+        </div>
+
+        <div class="reason">
+
+            <div class="number">06</div>
+
+            <h3>Sababtoo ah waa Roowdo</h3>
+
+            <p>
+                Ugu dambayntii, uma baahni liis dheer
+                si aan u ogaado sababta aan kuu doortay.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MUSIC -->
+
+<!-- <section class="section music-section" id="music">
+
+    <div class="section-title">
+
+        <span>HEESTEENNA GAARKA AH</span>
+
+        <h2>Laxanka jacaylkeenna</h2>
+
+        <p>
+            Sheeko kasta waxay leedahay laxan u gaar ah,
+            kani waa booskii laxankeenna.
+        </p>
+
+    </div> -->
+
+    <!-- <div class="music-box">
+
+        <div class="music-icon">♫</div>
+
+        <h3>Heestan adigay kuu tahay Roowdo</h3>
+
+        <p>
+            Dareenno qaar waxay helaan
+            waddadooda ay muusigga ku maraan.
+        </p>
+
+        <audio id="audioPlayer" controls>
+
+            <source id="audioSource" src="" type="audio/mpeg">
+
+            Browser-kaagu ma taageerayo codka.
+
+        </audio>
+
+        <label for="musicUpload" class="btn btn-outline">
+            Dooro heesteenna ♫
+        </label>
+
+        <input
+            type="file"
+            id="musicUpload"
+            accept="audio/*"
+        >
+
+    </div> -->
+
+<!-- </section> -->
+
+<!-- FINAL SURPRISE -->
+
+<section class="section final-section">
+
+    <div class="final-content">
+
+        <div class="heart">♥</div>
+
+        <h2>Halkan kuma dhammaan sheekadeennu...</h2>
+
+        <p>
+            Waxaa ii haray hal arrin oo aan doonayo inaan
+            kuu sheego, balse waxaan rabay inay noqoto
+            waxyaabaha ugu dambeeya ee aad safarkan ku ogaato.
+        </p>
+
+        <button class="btn" onclick="revealSecret()">
+            Soo ogow farriinta ugu dambaysa ♡
+        </button>
+
+        <div id="secretMessage">
+
+            <h3>Sanad wanaagsan Rowda</h3>
+
+            <p>
+                Waxaan kuu rajaynayaa sanad farxad badan,
+                sanad aad ku gaarto dhammaan waxyaabaha
+                aad qalbigaaga ka rajaynayso.
+
+                Waxaan rajaynayaa inaan wada qorno
+                cutubyo ka qurux badan kuwii hore,
+                iyo in kalgacalkeenna, daacadnimadeenna
+                iyo is-ixtiraamkeennu ay sii xoogaystaan.
+
+                Haddii aan hal rabitaan leeyahay
+                bilowga sanadkan cusub,
+                waa inaan ku arko adigoo faraxsan,
+                maalmahaagana ay kuu noqdaan kuwo qurux badan.
+
+                Adigu ma tihid oo keliya qayb ka mid ah
+                sanadkii tegay.
+
+                Waxaad tahay qof aan jeclaan lahaa
+                inuu meel ku yeesho sannadahayga soo socda.
+
+                Waan ku jeclahay Rowda. ♥
+
+                <div class="proposal">
+
+    <h2>
+        Diyaar ma u tahay inaan safarkeena nolosha isla socono?
+        <br>
+        Waan ogahay inaanan ku siin karin wax kasta oo dunidani leedahay,
+        balse waxaan rabaa inaan nolosha kula garab maro,
+        oo aan noqdo qof ku garab istaaga mar kasta.
+    </h2>
+
+    <h3>
+        <i>
+            ROWDA / RUZI / UDGOONEY / ROWDA KIIN
+            <br>
+            CAN YOU BE OFFICIALLY MY GIRLFRIEND?
+        </i>
+    </h3>
+
+    <div class="proposal-buttons">
+
+        <button class="btn" onclick="sayYes()">
+            Haa ❤️
+        </button>
+
+        <button class="btn btn-outline" onclick="sayNo()">
+            Maya
+        </button>
+
+    </div>
+
+    <p id="answerMessage"></p>
+
+</div>
+            <div class="signature">
+                2027 — Bilowga cutub cusub
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    Waxaa jacayl loogu sameeyay adiga darteed,
+    <span>Rowda</span> ♥
+
+    <br><br>
+
+    Sheeko aan dhammaad lahayn | 2027
+
+</footer>
+
+<script>
+
+// OPEN WEBSITE
+
+function openSite() {
+
+    document.getElementById("opening").classList.add("hide");
+
+    document.getElementById("home").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+// FINAL SURPRISE
+
+function revealSecret() {
+
+    let secret = document.getElementById("secretMessage");
+
+    secret.classList.add("show");
+
+    secret.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+// WHEN SHE SAYS YES
+
+function sayYes() {
+
+    let phoneNumber = "252771820213";
+
+    let message = "Haa ❤️ Waxaan موافقة!";
+
+    let whatsappURL =
+        "https://wa.me/" + phoneNumber +
+        "?text=" + encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+
+}
+
+// WHEN SHE SAYS NO
+
+function sayNo() {
+
+    document.getElementById("answerMessage").textContent =
+        "Weli waan ku sugayaa jawaabtaada, Roowdo 😂❤️";
+
+}
+
+</script>
+
+</body>
+</html>
